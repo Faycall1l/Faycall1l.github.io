@@ -18,9 +18,7 @@ import Base from '../layouts/Base.astro';
         <section id="about">
             <h2><span class="sec-num">01</span>About</h2>
             <p>
-                AI engineer and independent researcher working on context and memory for
-                LLM agents. I have built agent runtimes, RAG systems, and live telemetry
-                pipelines in industry.
+                AI engineer and researcher working on context and memory for LLM agents. Industry experience building agent runtimes, RAG systems and real-time telemetry pipelines.
             </p>
         </section>
 
@@ -38,24 +36,19 @@ import Base from '../layouts/Base.astro';
                     <ul>
                         <li>
                             <strong>Agentic memory runtime (GroundMem):</strong>
-                            built a Neo4j-backed memory layer that validates writes as they arrive,
-                            so long-running agents do not drift, mix up memories, or hallucinate
-                            (LangChain/AutoGen).
+                            built a Neo4j-backed memory layer that validates each write before it is stored, keeping long-running agents consistent (LangChain, AutoGen).
                         </li>
                         <li>
                             <strong>Model Context Protocol (MCP) integration:</strong>
-                            set up the servers in the runtime so agents could call tools, fetch
-                            context, and talk to each other.
+                            added MCP servers to the runtime so agents can call tools, retrieve context and communicate with each other.
                         </li>
                         <li>
                             <strong>Bitemporal audit logs:</strong>
-                            dual-timeline logging that lets you replay agent actions, roll back state,
-                            and inspect runtime behaviour.
+                            logging on two timelines (event time and record time) to replay agent actions, roll back state and audit runtime behaviour.
                         </li>
                         <li>
                             <strong>Schema &amp; rule induction:</strong>
-                            built pipelines that pair LLMs with classical validation, turning
-                            unstructured text into schemas, graphs, and executable rules.
+                            built pipelines that combine LLMs with symbolic validation to convert unstructured text into schemas, graphs and executable rules.
                         </li>
                     </ul>
                 </div>
@@ -182,22 +175,18 @@ import Base from '../layouts/Base.astro';
                         <li>
                             <strong>Field telemetry ingestion:</strong>
                             built microservices (Django, PostgreSQL, Apache Kafka)
-                            that process live sensor streams from the gas plant.
+                            that ingest live sensor streams from the gas plant.
                         </li>
                         <li>
                             <strong>Reporting speedup:</strong>
-                            reworked the reporting pipelines and cut admin/compliance
-                            reporting from 15 days to under an hour.
+                            rebuilt the reporting pipelines, reducing administrative and compliance reporting time from 15 days to under one hour.
                         </li>
                         <li>
                             <strong>Telemetry chat assistant:</strong>
-                            built a LangChain agent that lets site engineers ask questions in
-                            plain English over live Kafka streams and get quick diagnostics.
+                            built a LangChain agent for natural-language queries over live Kafka streams, returning diagnostics to site engineers.
                         </li>
                         <li>
-                            <strong>Noise filters:</strong>
-                            added statistical checks that catch bad sensor readings and spikes
-                            before they reach the database.
+                            <strong>Data quality checks:</strong> added statistical checks that reject faulty sensor readings and spikes before storage.
                         </li>
                     </ul>
                 </div>
@@ -214,29 +203,23 @@ import Base from '../layouts/Base.astro';
                     <ul>
                         <li>
                             <strong>Enterprise RAG pipelines:</strong>
-                            built end-to-end RAG systems (LangChain, LlamaIndex) over the company's
-                            legal, technical, and engineering documents.
+                            built RAG systems (LangChain, LlamaIndex) over the company's legal, technical and engineering documents.
                         </li>
                         <li>
                             <strong>Question decomposition:</strong>
-                            split complex questions into parallel lookups across vector indexes and
-                            Neo4j graphs, with function calling to tie the pieces together.
+                            decomposed complex questions into parallel queries over vector indexes and Neo4j graphs, combined through function calling.
                         </li>
                         <li>
                             <strong>Arabic + English search:</strong>
-                            tuned hybrid vector/keyword search across both languages, with
-                            quicker retrieval, better relevance, and indexing that runs in the
-                            background.
+                            tuned hybrid vector and keyword search for both languages, improving retrieval speed and relevance, with background indexing.
                         </li>
                         <li>
                             <strong>Visual document retrieval:</strong>
-                            used ColPali for visual embeddings, indexing document pages as
-                            images with multi-vector late-interaction matching.
+                            indexed document pages as images with ColPali, using multi-vector late-interaction matching.
                         </li>
                         <li>
                             <strong>Backend integration:</strong>
-                            shipped Python/FastAPI endpoints connecting the RAG pipelines to
-                            company databases and authentication.
+                            built Python/FastAPI endpoints connecting the RAG pipelines to company databases and authentication.
                         </li>
                     </ul>
                 </div>
@@ -259,8 +242,7 @@ import Base from '../layouts/Base.astro';
                         <li>
                             <strong>Forecasting &amp; risk:</strong>
                             built time-series regression and classification models for key
-                            environmental variables, with strict train/test separation to avoid
-                            leakage.
+                            environmental variables, with strict train/test separation.
                         </li>
                     </ul>
                 </div>
@@ -338,17 +320,13 @@ import Base from '../layouts/Base.astro';
                 <div class="entry-body">
                     <ul>
                         <li>
-                            <strong>Grad thesis:</strong> grounded memory for agents that stays reliable under
-                            noisy, long-horizon stress tests (17.88/20).
+                            <strong>Thesis:</strong> grounded memory for LLM agents, evaluated on noisy long-horizon stress tests (17.88/20).
                         </li>
                         <li>
-                            <strong>Earlier:</strong> ranked 1st in the state of Tipasa
-                            on the national Bac exam (18.84/20), top 1% in the country.
+                            <strong>Baccalaureate:</strong> 1st in Tipasa province (18.84/20), top 1% nationally.
                         </li>
                         <li>
-                            <strong>What I studied:</strong> distributed systems, agentic workflows,
-                            databases, NLP, reasoning, knowledge representation, constraint
-                            programming &amp; optimization, hybrid AI, security, graph theory, stats.
+                            <strong>Coursework:</strong> distributed systems, agentic workflows, databases, NLP, knowledge representation, constraint programming and optimization, hybrid AI, security, graph theory, statistics.
                         </li>
                     </ul>
                 </div>
@@ -368,16 +346,13 @@ import Base from '../layouts/Base.astro';
                 <div class="entry-body">
                     <ul>
                         <li>
-                            <strong>Real-time fraud detector (1st place):</strong> combined Neo4j graph
-                            features with Isolation Forest to flag anomalous money flows. Built in 48 hours.
+                            <strong>Real-time fraud detector (1st place):</strong> Neo4j graph features with Isolation Forest to flag anomalous money flows. Built in 48 hours.
                         </li>
                         <li>
-                            <strong>Risk &amp; forecasting engine (1st place):</strong> modelled time
-                            series with stochastic optimisation to put a number on operational risk.
+                            <strong>Risk &amp; forecasting engine (1st place):</strong> time-series model with stochastic optimisation to quantify operational risk.
                         </li>
                         <li>
-                            <strong>Graph optimizer (1st place):</strong> combined graph analytics and
-                            constraint programming to assign resources fast under tight deadlines.
+                            <strong>Graph optimizer (1st place):</strong> graph analytics and constraint programming for resource assignment under deadlines.
                         </li>
                     </ul>
                 </div>
@@ -389,9 +364,7 @@ import Base from '../layouts/Base.astro';
                 </div>
                 <div class="entry-body">
                     <p>
-                        Tech lead &amp; IT manager at GDG/GDSC ENSIA. Ran hackathons, tech
-                        meetups, and hands-on workshops on Docker, backends, and building
-                        agents with LangChain/LlamaIndex.
+                        Tech lead and IT manager at GDG/GDSC ENSIA. Organized hackathons and meetups, and ran workshops on Docker, backend development and building agents with LangChain and LlamaIndex.
                     </p>
                 </div>
             </div>
