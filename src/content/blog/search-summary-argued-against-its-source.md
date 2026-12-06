@@ -71,7 +71,7 @@ Quoted opponents are text like any other. A rejoinder quotes the opposition at l
 <img src="/blog/search-summary/quote-attribution-science.png" alt="AAAI page for Automatic Attribution of Quoted Speech in Literary Narrative" />
 </div>
 
-*Scientific source: Elson and McKeown (2010), [Automatic Attribution of Quoted Speech in Literary Narrative](https://ojs.aaai.org/index.php/AAAI/article/view/4773).*
+*[Automatic Attribution of Quoted Speech in Literary Narrative](https://cdn.aaai.org/ojs/7720/7720-13-11250-1-2-20201228.pdf), Elson and McKeown (2010).*
 
 This is a known problem in computational linguistics, not just a quirk of one overview. Quote-attribution work tries to recover the speaker of quoted speech in narrative text because the quoted words alone do not reliably identify who holds the view.
 
@@ -89,7 +89,7 @@ Connor's own vocabulary finishes the job. He does argue elsewhere that the ethno
 <img src="/blog/search-summary/stance-detection-science.png" alt="Scientific paper page for Stance Detection: A Survey" />
 </div>
 
-*Scientific source: Küçük and Can (2020), [Stance Detection: A Survey](https://doi.org/10.1145/3369026).*
+*[Stance Detection: A Survey](https://repository.bilkent.edu.tr/bitstreams/21fdfcb5-85df-46ba-a8aa-4041a331f055/download), Küçük and Can (2020).*
 
 Stance detection separates what a text says from which side its speaker takes. Here the missing decision is simpler and still necessary: whether a passage asserts a claim, quotes it, or rebuts it.
 
@@ -108,9 +108,9 @@ flowchart LR
 <img src="/blog/search-summary/attribution-science.png" alt="Scientific paper page for Measuring Attribution in Natural Language Generation Models" />
 </div>
 
-*Scientific source: Measuring Attribution in Natural Language Generation Models (2023), [Computational Linguistics](https://direct.mit.edu/coli/article/49/4/777/116438/Measuring-Attribution-in-Natural-Language).*
+*[Measuring Attribution in Natural Language Generation Models](https://arxiv.org/pdf/2112.12870.pdf), Rashkin et al. (2023).*
 
-Attribution evaluation has a separate literature. Measuring attribution in generated text is not the same as checking that a generated answer is correct, because a fluent answer can cite real text while still carrying it as the wrong person's assertion. The screenshot is not a benchmark run on this case; it is a scientific source for why attribution needs its own measurement.
+Attribution evaluation has a separate literature. Measuring attribution in generated text is not the same as checking that a generated answer is correct, because a fluent answer can cite real text while still carrying it as the wrong person's assertion.
 
 Evaluation on content alone never flags a failure here either. Recall brings the right article into context and relevance puts the right passages on top; the citation names the right paper. The one thing that is wrong, the link between author and position, is invisible to all of them. That is why this matters beyond one search page. The [retrieval evaluation post](/blog/retrieval-agents-can-trust-hybrid-rewriting-eval/) measures recall, citations, and abstention, and the retrieval probe in the [GroundMem report](/blog/groundmem-layered-agent-memory-evidence-links/) measures how often evidence even reaches the answer. Both score what reached the answer. Neither asks whether the retrieved passage asserts the claim or reports it in order to reject it. The system had an honest answer available: it could have attributed the view ("Smith's position, as Connor quotes it") or refused to characterise the article. It asserted instead, in the flat voice of a key-takeaways list, the kind of voice readers copy from.
 
@@ -118,7 +118,7 @@ Evaluation on content alone never flags a failure here either. Recall brings the
 <img src="/blog/search-summary/correctness-faithfulness-science.png" alt="Scientific paper page for Correctness is not Faithfulness in Retrieval Augmented Generation Attributions" />
 </div>
 
-*Scientific source: Correctness is not Faithfulness in Retrieval Augmented Generation Attributions (2025), [SIGIR ICTIR](https://doi.org/10.1145/3731120.3744592).*
+*[Correctness is not Faithfulness in Retrieval Augmented Generation Attributions](https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/wallat-2025-correctness.pdf), Wallat et al. (2025).*
 
 The same distinction appears in retrieval-augmented generation: a citation can be correct while the attribution is not faithful. A right source, a right passage and a fluent claim still do not prove that the source asserts the claim attributed to it.
 
@@ -151,5 +151,5 @@ This is one overview, captured in Shaun's video, and I have no access to the sys
 7. Shaun. *Suicide of a Nation* (video). YouTube, 2026. https://youtu.be/iL3gpxD6_rs
 8. Elson, D. K., & McKeown, K. (2010). Automatic attribution of quoted speech in literary narrative. *Proceedings of AAAI 2010*. https://ojs.aaai.org/index.php/AAAI/article/view/4773
 9. Measuring attribution in natural language generation models. (2023). *Computational Linguistics*, 49(4). https://doi.org/10.1162/coli_a_00486
-10. Küçük, D., & Can, F. (2020). Stance detection: A survey. *ACM Computing Surveys*, 53(1). https://doi.org/10.1145/3369026
+10. Küçük, D., & Can, F. (2020). Stance detection: A survey. *ACM Computing Surveys*, 53(1), 1-37. https://doi.org/10.1145/3369026
 11. Correctness is not faithfulness in retrieval augmented generation attributions. (2025). *SIGIR ICTIR*. https://doi.org/10.1145/3731120.3744592
