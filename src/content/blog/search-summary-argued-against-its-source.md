@@ -1,5 +1,5 @@
 ---
-title: "How a Search Summary Argued Against the Article It Summarized"
+title: "Search summaries can invert attribution"
 description: "I watched Shaun's latest video run into a Google AI overview that put Walker Connor on the opposite side of his own argument. What the inversion was, why retrieval found the text without finding the side, and what perceptions of facts have to do with it."
 date: 2026-11-03
 tags: ["retrieval", "nlp", "rag", "essay"]
@@ -68,6 +68,14 @@ Everything that made the inversion easy was right there on the page.
 Quoted opponents are text like any other. A rejoinder quotes the opposition at length. In the retrieved text, a sentence asserting that nations are primordial simply sits there inside a document by Connor, and nothing in it says who spoke. Dense similarity treats the opponent's claim and the author's claim as nearly the same content, since both talk about the same subject in the same words. Who is speaking belongs to the structure of the text, and content retrieval throws that away. The [embeddings tutorial](/blog/embeddings-from-one-hot-to-retrieval/) on this blog builds similarity as a distance between meanings in a passage; there is nowhere in that construction to put who holds the view.
 
 <div class="img-scroll">
+<img src="/blog/search-summary/quote-attribution-science.png" alt="AAAI page for Automatic Attribution of Quoted Speech in Literary Narrative" />
+</div>
+
+*Scientific source: Elson and McKeown (2010), [Automatic Attribution of Quoted Speech in Literary Narrative](https://ojs.aaai.org/index.php/AAAI/article/view/4773).*
+
+This is a known problem in computational linguistics, not just a quirk of one overview. Quote-attribution work tries to recover the speaker of quoted speech in narrative text because the quoted words alone do not reliably identify who holds the view.
+
+<div class="img-scroll">
 <img src="/blog/search-summary/smith.jpg" alt="A long passage from the article quoting Smith's argument, discussing mass participation, women's suffrage, and 'such a radical modernism', with 'Walker Connor' and 'radical modernism' underlined in red" />
 </div>
 
@@ -76,6 +84,14 @@ Quoted opponents are text like any other. A rejoinder quotes the opposition at l
 The title invites the flat reading. "The Timelessness of Nations," read without the paper, sounds like a claim that nations are old. Inside the paper it is a report about how members perceive their nation.
 
 Connor's own vocabulary finishes the job. He does argue elsewhere that the ethnonational bond runs through the subconscious and the nonrational, a deep attachment people feel before they can argue for it. So "psychologically ancient" is half true of his position, and the overview turns that half into a claim about chronology: because the bond feels old, the nation must be old. That is exactly the step Connor's closing sentence is there to stop. The misreading has a history: Conversi's obituary of Connor notes that "it is surprising to see him sometimes designated as a 'primordialist' author," placing him firmly among the modernists instead. The model did not invent the confusion. It repeated a mistake people have made for years, then added an inversion of its own: the overview has Connor arguing that national identity predates modern state building, while his actual argument dates mass national consciousness later than almost anyone.
+
+<div class="img-scroll">
+<img src="/blog/search-summary/stance-detection-science.png" alt="Scientific paper page for Stance Detection: A Survey" />
+</div>
+
+*Scientific source: Küçük and Can (2020), [Stance Detection: A Survey](https://doi.org/10.1145/3369026).*
+
+Stance detection separates what a text says from which side its speaker takes. Here the missing decision is simpler and still necessary: whether a passage asserts a claim, quotes it, or rebuts it.
 
 Retrieval succeeded here; parsing never ran. The pipeline's own signals are all green: it found the right article, got the author and year right, quoted passages that were on topic, and wrote fluent prose with a tidy set of takeaways. Nothing raised an error, because nothing in the pipeline was ever asked to work out which speaker holds which view.
 
@@ -88,7 +104,23 @@ flowchart LR
     class OUT bad
 ```
 
+<div class="img-scroll">
+<img src="/blog/search-summary/attribution-science.png" alt="Scientific paper page for Measuring Attribution in Natural Language Generation Models" />
+</div>
+
+*Scientific source: Measuring Attribution in Natural Language Generation Models (2023), [Computational Linguistics](https://direct.mit.edu/coli/article/49/4/777/116438/Measuring-Attribution-in-Natural-Language).*
+
+Attribution evaluation has a separate literature. Measuring attribution in generated text is not the same as checking that a generated answer is correct, because a fluent answer can cite real text while still carrying it as the wrong person's assertion. The screenshot is not a benchmark run on this case; it is a scientific source for why attribution needs its own measurement.
+
 Evaluation on content alone never flags a failure here either. Recall brings the right article into context and relevance puts the right passages on top; the citation names the right paper. The one thing that is wrong, the link between author and position, is invisible to all of them. That is why this matters beyond one search page. The [retrieval evaluation post](/blog/retrieval-agents-can-trust-hybrid-rewriting-eval/) measures recall, citations, and abstention, and the retrieval probe in the [GroundMem report](/blog/groundmem-layered-agent-memory-evidence-links/) measures how often evidence even reaches the answer. Both score what reached the answer. Neither asks whether the retrieved passage asserts the claim or reports it in order to reject it. The system had an honest answer available: it could have attributed the view ("Smith's position, as Connor quotes it") or refused to characterise the article. It asserted instead, in the flat voice of a key-takeaways list, the kind of voice readers copy from.
+
+<div class="img-scroll">
+<img src="/blog/search-summary/correctness-faithfulness-science.png" alt="Scientific paper page for Correctness is not Faithfulness in Retrieval Augmented Generation Attributions" />
+</div>
+
+*Scientific source: Correctness is not Faithfulness in Retrieval Augmented Generation Attributions (2025), [SIGIR ICTIR](https://doi.org/10.1145/3731120.3744592).*
+
+The same distinction appears in retrieval-augmented generation: a citation can be correct while the attribution is not faithful. A right source, a right passage and a fluent claim still do not prove that the source asserts the claim attributed to it.
 
 The same article, dropped into a memory system, fails the moment it comes in. What proposition would be stored? "Connor argues that nations are primordial" passes every content check: the words are there, the document is the right one, the passage is about exactly this. It fails only when the check asks whose assertion it is. The passage where those words appear is Smith's, quoted and then rebutted; no passage in the document has Connor asserting it. The GroundMem report describes a contract that comes close. Every proposition carries an evidence link back to the passage it came from. A claim goes in only when the passage supports it as stated, and anything the passage cannot support is turned away. Here no passage has Connor making the claim, so the honest output is to abstain. What this case adds is that the link has to record who spoke and how, whether they asserted the claim, quoted it, or rebutted it, because the words on their own will support the claim no matter who said them. The problem grows with the amount of argument in a corpus. Every reply, review, and correction stores one person's words inside another person's document. A memory system that keeps the text and drops the roles turns every rebuttal into a possible endorsement, and the more disagreement the corpus contains, the more misattributions come out.
 
@@ -117,3 +149,7 @@ This is one overview, captured in Shaun's video, and I have no access to the sys
 5. Weber, E. (1976). *Peasants into Frenchmen: The Modernization of Rural France, 1870-1914.* Stanford University Press.
 6. Conversi, D. (2017). Walker Connor (1926-2017), pioneer in the study of nationalism. *Nations and Nationalism*, 23(3), 437-440. https://doi.org/10.1111/nana.12331
 7. Shaun. *Suicide of a Nation* (video). YouTube, 2026. https://youtu.be/iL3gpxD6_rs
+8. Elson, D. K., & McKeown, K. (2010). Automatic attribution of quoted speech in literary narrative. *Proceedings of AAAI 2010*. https://ojs.aaai.org/index.php/AAAI/article/view/4773
+9. Measuring attribution in natural language generation models. (2023). *Computational Linguistics*, 49(4). https://doi.org/10.1162/coli_a_00486
+10. Küçük, D., & Can, F. (2020). Stance detection: A survey. *ACM Computing Surveys*, 53(1). https://doi.org/10.1145/3369026
+11. Correctness is not faithfulness in retrieval augmented generation attributions. (2025). *SIGIR ICTIR*. https://doi.org/10.1145/3731120.3744592
