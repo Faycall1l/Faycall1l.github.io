@@ -96,34 +96,42 @@ Three research areas name the missing step:
 **Quote attribution.** Recovering who said quoted text, because the words alone do not identify the holder of the view.
 
 <div class="img-scroll">
-<img src="/blog/search-summary/quote-attribution-science.png" alt="Excerpt from Elson and McKeown: the quote and its speaker can be far apart, with the Emma example where the correct speaker is the farther of two named entities" />
+<img src="/blog/search-summary/quote-attribution-science.png" alt="Table 3 of Elson and McKeown: sample outputs from Dickens, Flaubert, Chekhov and others, with extracted speaker names in bold" />
 </div>
 
-*Intro excerpt, [Automatic Attribution of Quoted Speech in Literary Narrative](https://cdn.aaai.org/ojs/7720/7720-13-11250-1-2-20201228.pdf), Elson and McKeown (2010).*
+*Table 3, [Automatic Attribution of Quoted Speech in Literary Narrative](https://cdn.aaai.org/ojs/7720/7720-13-11250-1-2-20201228.pdf), Elson and McKeown (2010).*
 
 **Stance detection.** Separating what a text says from which side its speaker takes. Here the needed decision is simpler: does the passage assert a claim, quote it, or rebut it?
 
 <div class="img-scroll">
-<img src="/blog/search-summary/stance-detection-science.png" alt="Abstract of Stance Detection: A Survey, with the definition of stance detection highlighted" />
+<img src="/blog/search-summary/stance-detection-science.png" alt="Figure 1 of Stance Detection: a text and a target go into stance detection, which outputs Favor, Against or Neither" />
 </div>
 
-*Abstract, [Stance Detection: A Survey](https://repository.bilkent.edu.tr/bitstreams/21fdfcb5-85df-46ba-a8aa-4041a331f055/download), Küçük and Can (2020).*
+*Figure 1, [Stance Detection: A Survey](https://repository.bilkent.edu.tr/bitstreams/21fdfcb5-85df-46ba-a8aa-4041a331f055/download), Küçük and Can (2020).*
 
 **Attribution evaluation.** Measuring attribution is not the same as checking correctness. A fluent answer can cite real text while carrying it as the wrong person's assertion.
 
 <div class="img-scroll">
-<img src="/blog/search-summary/attribution-science.png" alt="Abstract of Measuring Attribution in Natural Language Generation Models, introducing the AIS framework" />
+<img src="/blog/search-summary/attribution-science.png" alt="Figure 1 of Measuring Attribution: examples E1 to E7 of utterances in context and their explicatures, including cases with no interpretable explicature" />
 </div>
 
-*Abstract, [Measuring Attribution in Natural Language Generation Models](https://arxiv.org/pdf/2112.12870.pdf), Rashkin et al. (2023).*
+*Figure 1, [Measuring Attribution in Natural Language Generation Models](https://arxiv.org/pdf/2112.12870.pdf), Rashkin et al. (2023).*
 
 RAG work makes the same point: a citation can be correct while the attribution is unfaithful.
 
 <div class="img-scroll">
-<img src="/blog/search-summary/correctness-faithfulness-science.png" alt="Abstract of Correctness is not Faithfulness, with citation correctness and citation faithfulness highlighted" />
+<img src="/blog/search-summary/correctness-faithfulness-science.png" alt="Figure 1 of Correctness is not Faithfulness: four answer scenarios for the capital of Germany: faithful citation, citing related context, correct but unfaithful, incorrect citation" />
 </div>
 
-*Abstract, [Correctness is not Faithfulness in Retrieval Augmented Generation Attributions](https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/wallat-2025-correctness.pdf), Wallat et al. (2025).*
+*Figure 1, [Correctness is not Faithfulness in Retrieval Augmented Generation Attributions](https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/wallat-2025-correctness.pdf), Wallat et al. (2025).*
+
+The paper then measures it. It inserts claims into unrelated documents and checks whether the model cites them. The green bars are the cases where it did. Up to 57% of such insertions were post-rationalized: the citation looked right, the model had not relied on it.
+
+<div class="img-scroll">
+<img src="/blog/search-summary/post-rationalization-results.png" alt="Figure 6 of Correctness is not Faithfulness: bar chart of total cases, original statement found, and adversarial document cited, for random, relevant uncited, and cited-for-other-reasons documents" />
+</div>
+
+*Figure 6, same paper: post-rationalization results. The highlighted series counts cases where the model cited the injected document.*
 
 Content-only evaluation misses this too. Recall, relevance and citation correctness all pass. The [retrieval evaluation post](/blog/retrieval-agents-can-trust-hybrid-rewriting-eval/) scores recall, citations and abstention; the [GroundMem report](/blog/groundmem-layered-agent-memory-evidence-links/) scores whether evidence reaches the answer. Neither asks whether a passage asserts a claim or reports it in order to reject it.
 
