@@ -96,34 +96,34 @@ Three research areas name the missing step:
 **Quote attribution.** Recovering who said quoted text, because the words alone do not identify the holder of the view.
 
 <div class="img-scroll">
-<img src="/blog/search-summary/quote-attribution-science.png" alt="Results table from Automatic Attribution of Quoted Speech in Literary Narrative" />
+<img src="/blog/search-summary/quote-attribution-science.png" alt="Excerpt from Elson and McKeown: the quote and its speaker can be far apart, with the Emma example where the correct speaker is the farther of two named entities" />
 </div>
 
-*Results table, [Automatic Attribution of Quoted Speech in Literary Narrative](https://cdn.aaai.org/ojs/7720/7720-13-11250-1-2-20201228.pdf), Elson and McKeown (2010).*
+*Intro excerpt, [Automatic Attribution of Quoted Speech in Literary Narrative](https://cdn.aaai.org/ojs/7720/7720-13-11250-1-2-20201228.pdf), Elson and McKeown (2010).*
 
 **Stance detection.** Separating what a text says from which side its speaker takes. Here the needed decision is simpler: does the passage assert a claim, quote it, or rebut it?
 
 <div class="img-scroll">
-<img src="/blog/search-summary/stance-detection-science.png" alt="Figure 1 of Stance Detection: A Survey, a schematic of the stance detection procedure" />
+<img src="/blog/search-summary/stance-detection-science.png" alt="Abstract of Stance Detection: A Survey, with the definition of stance detection highlighted" />
 </div>
 
-*Figure 1, [Stance Detection: A Survey](https://repository.bilkent.edu.tr/bitstreams/21fdfcb5-85df-46ba-a8aa-4041a331f055/download), Küçük and Can (2020).*
+*Abstract, [Stance Detection: A Survey](https://repository.bilkent.edu.tr/bitstreams/21fdfcb5-85df-46ba-a8aa-4041a331f055/download), Küçük and Can (2020).*
 
 **Attribution evaluation.** Measuring attribution is not the same as checking correctness. A fluent answer can cite real text while carrying it as the wrong person's assertion.
 
 <div class="img-scroll">
-<img src="/blog/search-summary/attribution-science.png" alt="Definition 8 (AIS, full definition) from Measuring Attribution in Natural Language Generation Models" />
+<img src="/blog/search-summary/attribution-science.png" alt="Abstract of Measuring Attribution in Natural Language Generation Models, introducing the AIS framework" />
 </div>
 
-*Definition of Attributable to Identified Sources, [Measuring Attribution in Natural Language Generation Models](https://arxiv.org/pdf/2112.12870.pdf), Rashkin et al. (2023).*
+*Abstract, [Measuring Attribution in Natural Language Generation Models](https://arxiv.org/pdf/2112.12870.pdf), Rashkin et al. (2023).*
 
 RAG work makes the same point: a citation can be correct while the attribution is unfaithful.
 
 <div class="img-scroll">
-<img src="/blog/search-summary/correctness-faithfulness-science.png" alt="Scientific paper page for Correctness is not Faithfulness in Retrieval Augmented Generation Attributions" />
+<img src="/blog/search-summary/correctness-faithfulness-science.png" alt="Abstract of Correctness is not Faithfulness, with citation correctness and citation faithfulness highlighted" />
 </div>
 
-*[Correctness is not Faithfulness in Retrieval Augmented Generation Attributions](https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/wallat-2025-correctness.pdf), Wallat et al. (2025).*
+*Abstract, [Correctness is not Faithfulness in Retrieval Augmented Generation Attributions](https://staff.fnwi.uva.nl/m.derijke/wp-content/papercite-data/pdf/wallat-2025-correctness.pdf), Wallat et al. (2025).*
 
 Content-only evaluation misses this too. Recall, relevance and citation correctness all pass. The [retrieval evaluation post](/blog/retrieval-agents-can-trust-hybrid-rewriting-eval/) scores recall, citations and abstention; the [GroundMem report](/blog/groundmem-layered-agent-memory-evidence-links/) scores whether evidence reaches the answer. Neither asks whether a passage asserts a claim or reports it in order to reject it.
 
