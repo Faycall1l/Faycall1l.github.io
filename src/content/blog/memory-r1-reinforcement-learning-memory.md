@@ -1,11 +1,11 @@
 ---
-title: "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning"
+title: "Memory-R1"
 description: "Trains two agents to manage and use memories with reinforcement learning."
 date: 2026-12-07
 tags: ["memory", "agents", "retrieval", "tools"]
 ---
 
-## Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning
+## Memory-R1
 
 Most agent-memory systems use fixed heuristics. They retrieve some entries, append them to the prompt, and hope the memory manager does not corrupt the store. [Memory-R1](https://arxiv.org/abs/2508.19828) makes both sides learned. A Memory Manager chooses `ADD`, `UPDATE`, `DELETE`, or `NOOP` for each new dialogue turn, and an Answer Agent distills retrieved memories down to what the question needs. Both are trained with outcome-driven reinforcement learning, using PPO or GRPO, rather than supervised labels for every memory operation.
 
