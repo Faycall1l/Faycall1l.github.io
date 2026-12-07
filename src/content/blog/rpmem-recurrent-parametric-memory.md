@@ -1,11 +1,11 @@
 ---
-title: "RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents"
+title: "RPMem"
 description: "Compiles agent sessions into recurrent parametric memory as LoRA updates."
 date: 2026-11-30
 tags: ["memory", "agents", "context", "tools"]
 ---
 
-## RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents
+## RPMem
 
 Most agent memory keeps history as text and feeds the relevant parts back into the context window. [RPMem](https://arxiv.org/abs/2609.23466) takes a different route. It compiles each session into a fixed-size parametric memory, updates that memory recurrently across sessions, and decodes it into LoRA parameters for a frozen language model. The result is long-term memory without replaying the conversation history at inference time. It is an arXiv preprint from 20 September 2026, revised 22 September 2026.
 

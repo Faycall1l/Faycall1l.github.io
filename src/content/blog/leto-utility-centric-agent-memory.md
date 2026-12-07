@@ -1,11 +1,11 @@
 ---
-title: "Leto: Utility-Centric Agent Memory"
+title: "Leto"
 description: "Selects agent memory by predicting which retained context will improve the next response."
 date: 2026-11-26
 tags: ["memory", "agents", "context", "tools"]
 ---
 
-## Leto: Utility-Centric Agent Memory
+## Leto
 
 Most agent memory systems are built around fidelity: store an accurate record of the past and retrieve the part that looks similar to the current request. That criterion misses the point. A memory matters only if the response improves, and that cannot be known when the memory is written. [Leto](https://arxiv.org/abs/2611.33005) treats memory selection as a prediction problem and optimises for the future response instead of the past conversation. It is an arXiv preprint from 24 November 2026, released under CC BY 4.0.
 
