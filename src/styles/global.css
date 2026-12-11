@@ -171,14 +171,29 @@ header h1 {
 }
 
 header .motto {
+    margin-bottom: 0.75rem;
+}
+
+header .motto p {
     font-size: clamp(0.95rem, 2vw, 1.05rem);
     line-height: 1.5;
     color: #c678dd;
-    margin-bottom: 0.75rem;
+    margin: 0;
+}
+
+header .motto p + p {
+    margin-top: 0.35rem;
+}
+
+header .motto-arabic {
     text-align: right;
 }
 
-:root[data-theme="light"] header .motto {
+header .motto-english {
+    text-align: left;
+}
+
+:root[data-theme="light"] header .motto p {
     color: #a626a4;
 }
 
