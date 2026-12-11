@@ -170,6 +170,18 @@ header h1 {
     margin-bottom: 0.5rem;
 }
 
+header .motto {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    line-height: 1.5;
+    color: #c678dd;
+    margin-bottom: 0.75rem;
+    text-align: right;
+}
+
+:root[data-theme="light"] header .motto {
+    color: #a626a4;
+}
+
 header .role {
     font-size: clamp(0.95rem, 2vw, 1.05rem);
     color: var(--muted);
