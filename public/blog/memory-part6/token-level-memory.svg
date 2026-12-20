@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Token-level memory structure</title>
+  <desc id="desc">Flat memory stores independent units, planar memory links units in one layer, hierarchical memory links units across layers.</desc>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; fill: #1f2937; }
+    .title { font-size: 30px; font-weight: 700; }
+    .label { font-size: 22px; font-weight: 700; }
+    .small { font-size: 16px; fill: #4b5563; }
+    .unit { fill: #e6f0e0; stroke: #6a994e; stroke-width: 2; }
+    .link { stroke: #9ca3af; stroke-width: 2; fill: none; }
+    .layer { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+  </style>
+  <rect class="layer" x="50" y="90" width="300" height="320" rx="18" />
+  <rect class="layer" x="450" y="90" width="300" height="320" rx="18" />
+  <rect class="layer" x="850" y="40" width="300" height="380" rx="18" />
+  <text class="title" x="600" y="45" text-anchor="middle">Token-level memory</text>
+
+  <text class="label" x="200" y="130" text-anchor="middle">Flat</text>
+  <circle class="unit" cx="120" cy="205" r="24" />
+  <circle class="unit" cx="200" cy="205" r="24" />
+  <circle class="unit" cx="280" cy="205" r="24" />
+  <circle class="unit" cx="120" cy="285" r="24" />
+  <circle class="unit" cx="200" cy="285" r="24" />
+  <circle class="unit" cx="280" cy="285" r="24" />
+  <text class="small" x="200" y="375" text-anchor="middle">independent units</text>
+
+  <text class="label" x="600" y="130" text-anchor="middle">Planar</text>
+  <circle class="unit" cx="520" cy="240" r="24" />
+  <circle class="unit" cx="600" cy="180" r="24" />
+  <circle class="unit" cx="680" cy="240" r="24" />
+  <circle class="unit" cx="560" cy="320" r="24" />
+  <circle class="unit" cx="640" cy="320" r="24" />
+  <path class="link" d="M544 236 L576 194 M624 194 L656 236 M520 240 L560 320 M680 240 L640 320 M560 320 L640 320" />
+  <text class="small" x="600" y="375" text-anchor="middle">single-layer links</text>
+
+  <text class="label" x="1000" y="85" text-anchor="middle">Hierarchical</text>
+  <circle class="unit" cx="930" cy="145" r="22" />
+  <circle class="unit" cx="1000" cy="145" r="22" />
+  <circle class="unit" cx="1070" cy="145" r="22" />
+  <circle class="unit" cx="950" cy="240" r="22" />
+  <circle class="unit" cx="1000" cy="240" r="22" />
+  <circle class="unit" cx="1050" cy="240" r="22" />
+  <circle class="unit" cx="930" cy="335" r="22" />
+  <circle class="unit" cx="1000" cy="335" r="22" />
+  <circle class="unit" cx="1070" cy="335" r="22" />
+  <path class="link" d="M952 145 L978 145 M1022 145 L1048 145 M930 167 L950 218 M1000 167 L1000 218 M1070 167 L1050 218 M950 262 L930 313 M1000 262 L1000 313 M1050 262 L1070 313 M950 240 L1050 240 M930 335 L1000 335 L1070 335" />
+  <text class="small" x="1000" y="395" text-anchor="middle">cross-layer links</text>
+</svg>
