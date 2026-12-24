@@ -402,7 +402,7 @@ The pattern applies beyond PostgreSQL. Translate a question into a formal query 
 
 ## Code and numbers
 
-The system, graph build, benchmark and diagnostics are in [the pg-doctor repository](https://github.com/Faycall1l/pg-doctor). `bench/README.md` there describes the question sets, the scores with their intervals and the ablations. The graph rebuilds deterministically from the pinned manifest in `data/releases.json`, with the same triples and the same citations.
+The system, graph build, benchmark and diagnostics are in [the pg-doctor repository](https://github.com/Faycall1l/pg-doctor). `bench/README.md` there describes the question sets, the scores with their intervals and the ablations. [`bench/results/`](https://github.com/Faycall1l/pg-doctor/tree/main/bench/results) has the output of every run, question by question, and the scores can be recomputed from it without calling a model. The graph rebuilds deterministically from the pinned manifest in `data/releases.json`, with the same triples and the same citations.
 
 ```sh
 uv sync --extra dev
