@@ -14,43 +14,12 @@ Language models answer them from memory that mixes releases. Retrieval helped le
 
 PG-Doctor parses the PostgreSQL source tree at pinned release tags into a knowledge graph and records each fact over the releases where it was observed. It answers a question by translating it into SPARQL over that graph and cites the source lines behind the answer. If the graph cannot support an answer, the agent abstains and gives a reason. The same graph also checks a server's settings before an upgrade, without a language model.
 
-<!-- fig:pipeline -->
 <figure class="anim">
 <div class="anim-stage">
-<svg class="anim-svg" viewBox="0 0 840 210" role="img" aria-label="Source tree to parsers to graph, which the agent and the diagnostics both query">
-<rect x="6" y="66" width="170" height="78" style="fill:none;stroke:var(--muted)"/>
-<text class="lbl" x="18" y="90">Source tree</text>
-<text class="lbl lbl-faint" x="18" y="111" style="fill:var(--muted)">57 release tags</text>
-<text class="lbl lbl-faint" x="18" y="129" style="fill:var(--muted)">pinned by commit</text>
-<path d="M176 105H208" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<path d="M200 101L208 105L200 109" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<rect x="208" y="66" width="170" height="78" style="fill:none;stroke:var(--muted)"/>
-<text class="lbl" x="220" y="90">Parsers</text>
-<text class="lbl lbl-faint" x="220" y="111" style="fill:var(--muted)">one snapshot</text>
-<text class="lbl lbl-faint" x="220" y="129" style="fill:var(--muted)">per release</text>
-<path d="M378 105H410" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<path d="M402 101L410 105L402 109" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<rect x="410" y="66" width="170" height="78" style="fill:none;stroke:var(--muted)"/>
-<text class="lbl" x="422" y="90">Graph</text>
-<text class="lbl lbl-faint" x="422" y="111" style="fill:var(--muted)">120,137 triples</text>
-<text class="lbl lbl-faint" x="422" y="129" style="fill:var(--muted)">SHACL-checked</text>
-<path d="M580 105H598V45H616" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<path d="M608 41L616 45L608 49" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<path d="M598 105V165H616" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<path d="M608 161L616 165L608 169" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
-<rect x="616" y="6" width="218" height="78" style="fill:none;stroke:var(--muted)"/>
-<text class="lbl" x="628" y="30">Agent</text>
-<text class="lbl lbl-faint" x="628" y="51" style="fill:var(--muted)">question + version</text>
-<text class="lbl lbl-faint" x="628" y="69" style="fill:var(--muted)">SPARQL, cited answer</text>
-<rect x="616" y="126" width="218" height="78" style="fill:none;stroke:var(--muted)"/>
-<text class="lbl" x="628" y="150">Diagnostics</text>
-<text class="lbl lbl-faint" x="628" y="171" style="fill:var(--muted)">pg_settings + target</text>
-<text class="lbl lbl-faint" x="628" y="189" style="fill:var(--muted)">upgrade findings</text>
-</svg>
+<a href="/blog/pg-doctor/design.svg"><img src="/blog/pg-doctor/design.svg" width="1540" height="860" style="display:block;width:100%;height:auto;min-width:720px" alt="System design. Four kinds of PostgreSQL source files are parsed at each release, compared across releases and stored as an RDF graph. The agent answers questions from the graph, and the diagnostics compare a server's settings with it." /></a>
 </div>
-<figcaption>The agent uses a language model. Every other step is deterministic.</figcaption>
+<figcaption>System design. The robot marks the two steps that call a language model. Select the figure to open it at full size.</figcaption>
 </figure>
-<!-- /fig:pipeline -->
 
 ## Building the graph from diffs
 
@@ -342,22 +311,24 @@ I also ran upgrade trials with configurations a user had changed. A configuratio
 
 ## How I measured it
 
-Question sets are generated from graph statements with gold values and gold sources, split by subject into dev and test. I tune on dev only. Each test set is run once at a recorded commit and then counts as spent. v1 covers existence, context, defaults and code lookups (112 answerable) and was run with three different 8–12B models. v2 asks the same kinds of question in free-form wording, including questions dressed up as `postgresql.conf` fragments, on subjects v1 never used (140 answerable). v3 and v4 (56 and 24 answerable) cover resolved defaults, the release and reason for a change with a note to cite, minor-release additions, and old names.
+Question sets are generated from graph statements with gold values and gold sources, split by subject into dev and test. Prompts are tuned on dev. v2, v3 and v4 were each run once on test for PG-Doctor, at a recorded commit. v1 is less clean. I read the errors of its first test run and changed the agent in response, so only that first run is held out. v1 covers existence, context, defaults and code lookups (112 answerable) and was run with three different 8–12B models. v2 asks the same kinds of question in free-form wording, including questions dressed up as `postgresql.conf` fragments, on subjects v1 never used (140 answerable). v3 and v4 (56 and 24 answerable) cover resolved defaults, the release and reason for a change with a note to cite, minor-release additions, and old names.
 
 The metric used across systems is value accuracy. The same model extracts the value each answer states, and that value is compared deterministically with gold. Context answers are compared on the required action (restart, reload, session start, anytime). Grounded accuracy additionally requires PG-Doctor's cited rows to hold the gold value and source, and strict accuracy requires both. Intervals are bootstrap 95%, comparisons are exact McNemar with Holm correction, and abstentions on answerable items count as wrong.
 
-Baselines use the same model and settings. Closed book answers from memory. Text RAG retrieves the top 8 chunks by BM25 (identifier-aware tokenization, standard untuned constants) from 46,145 chunks, one per GUC entry, errcodes line or release-note entry. Version-filtered RAG restricts retrieval to the nearest release at or below the asked version. These baselines answer in one model call. PG-Doctor takes several (bind, draft, repairs, answer), with a median of 6.0 s per question on v2 against 0.9 s for RAG, so the number of model calls is not matched.
+Baselines use the same model and settings. Closed book answers from memory. Text RAG retrieves the top 8 chunks by BM25 (identifier-aware tokenization, standard untuned constants) with one chunk per GUC entry, errcodes line or release-note entry. The corpus had 12,833 chunks for v1, before release notes were added, and 46,145 for v3 and v4. Version-filtered RAG restricts retrieval to the nearest release at or below the asked version. These baselines answer in one model call. PG-Doctor takes several (bind, draft, repairs, answer), with a median of 6.0 s per question on v2 against 0.9 s for RAG, so the number of model calls is not matched.
 
 ## Results
 
-| Set (test, one run) | n | PG-Doctor | Best baseline | p (Holm) |
+| Set (test) | n | PG-Doctor | Best baseline | p (Holm) |
 |---|---|---|---|---|
-| v1, qwen3.5-9b | 112 | 0.857 | 0.643 (text RAG) | 0.00036 |
+| v1, qwen3.5-9b | 112 | 0.830 | 0.643 (text RAG) | 0.0011 |
 | v1, ministral-3-8b | 112 | 0.884 | 0.634 (versioned RAG) | ≤ 3e-05 |
 | v1, gemma-4-12b | 112 | 0.929 | 0.580 (versioned RAG) | ≤ 1.2e-09 |
 | v2, qwen3.5-9b-long | 140 | 0.921 | 0.550 (both RAGs) | ≤ 2.7e-10 |
 | v3, qwen3.5-9b-long | 56 | 0.875 | 0.625 (versioned RAG) | 0.0043 |
 | v4, qwen3.5-9b-long | 24 | 0.917 | 0.250 (closed book) | 0.00014 |
+
+The first row is the held-out v1 run. After I revised the agent, the same set gave 0.857, and the ministral and gemma rows use that revised agent. The v3 row was rescored after I fixed a bug in the value extractor. As first scored it was 0.839 against 0.625 (p = 0.012).
 
 On v2, PG-Doctor answered 129 questions, abstained on 11, and answered none wrongly. Text RAG answered 36 of the 140 with "not in excerpts" and got 27 wrong. Closed book got 92 wrong and abstained once. By kind of question, PG-Doctor leads everywhere on v2 except on finding a code from its condition name, where it scores 0.67 against 1.00. Retrieval is good at finding a single errcodes line, and this lookup is still the agent's weakest path.
 
@@ -431,7 +402,7 @@ The pattern applies beyond PostgreSQL. Translate a question into a formal query 
 
 ## Code and numbers
 
-The system, graph build, benchmark and diagnostics are in [the pg-doctor repository](https://github.com/Faycall1l/pg-doctor). `docs/REPORT.md` there is the short version of this post. `docs/research/EXPERIMENTS.md` records every run with its commit, including the failure analysis summarised above, the ablations and the two-hop baseline. The graph rebuilds deterministically from the pinned manifest in `data/releases.json`, with the same triples and the same citations.
+The system, graph build, benchmark and diagnostics are in [the pg-doctor repository](https://github.com/Faycall1l/pg-doctor). `bench/README.md` there describes the question sets, the scores with their intervals and the ablations. The graph rebuilds deterministically from the pinned manifest in `data/releases.json`, with the same triples and the same citations.
 
 ```sh
 uv sync --extra dev

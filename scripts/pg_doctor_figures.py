@@ -3,7 +3,7 @@
 Usage: python3 scripts/pg_doctor_figures.py [path/to/pg-doctor]
 
 Release list: data/releases.json in pg-doctor. Runs: pgd:Statement nodes of the
-built graph. Scores: docs/research/EXPERIMENTS.md, v2 test. Each figure replaces
+built graph. Scores: bench/README.md in pg-doctor, v2 test. Each figure replaces
 the text between `<!-- fig:NAME -->` and `<!-- /fig:NAME -->` in the post.
 """
 
@@ -18,7 +18,6 @@ PGD = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "pg-doctor"
 
 ON = 'style="fill:var(--accent)"'
 OFF = 'style="fill:var(--ink);fill-opacity:.13"'
-LINE = 'style="stroke:var(--muted);stroke-width:1.2;fill:none"'
 
 
 def text(x, y, s, cls="lbl", extra=""):
@@ -36,33 +35,6 @@ def figure(w, h, label, body, caption):
         f"<figcaption>{caption}</figcaption>",
         "</figure>",
     ])
-
-
-def pipeline():
-    def box(x, y, w, title, *lines):
-        out = [f'<rect x="{x}" y="{y}" width="{w}" height="78" '
-               'style="fill:none;stroke:var(--muted)"/>',
-               text(x + 12, y + 24, title)]
-        return out + [text(x + 12, y + 45 + 18 * i, s, "lbl lbl-faint",
-                           ' style="fill:var(--muted)"') for i, s in enumerate(lines)]
-
-    def arrow(d, x, y):
-        return [f'<path d="{d}" {LINE}/>',
-                f'<path d="M{x - 8} {y - 4}L{x} {y}L{x - 8} {y + 4}" {LINE}/>']
-
-    body = [
-        *box(6, 66, 170, "Source tree", "57 release tags", "pinned by commit"),
-        *arrow("M176 105H208", 208, 105),
-        *box(208, 66, 170, "Parsers", "one snapshot", "per release"),
-        *arrow("M378 105H410", 410, 105),
-        *box(410, 66, 170, "Graph", "120,137 triples", "SHACL-checked"),
-        *arrow("M580 105H598V45H616", 616, 45),
-        *arrow("M598 105V165H616", 616, 165),
-        *box(616, 6, 218, "Agent", "question + version", "SPARQL, cited answer"),
-        *box(616, 126, 218, "Diagnostics", "pg_settings + target", "upgrade findings"),
-    ]
-    return figure(840, 210, "Source tree to parsers to graph, which the agent and the diagnostics both query",
-                  body, "The agent uses a language model. Every other step is deterministic.")
 
 
 def runs():
@@ -128,7 +100,7 @@ def scores():
 
 def main():
     post = POST.read_text()
-    for name, svg in (("pipeline", pipeline()), ("runs", runs()), ("scores", scores())):
+    for name, svg in (("runs", runs()), ("scores", scores())):
         pattern = rf"(<!-- fig:{name} -->\n).*?(<!-- /fig:{name} -->)"
         post, n = re.subn(pattern, lambda m: m[1] + svg + "\n" + m[2], post, flags=re.S)
         if n != 1:
